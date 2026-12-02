@@ -3,8 +3,8 @@
 To run the app locally, use the following commands:
 
 ```
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 # Deployment
@@ -12,7 +12,7 @@ npm run dev
 The app can be deployed to any static file server. Build the app with
 
 ```
-npm run build
+pnpm build
 ```
 
 and then copy the `out/` folder to your server.

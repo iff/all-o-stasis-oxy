@@ -24,9 +24,9 @@ This is a Next.js web application for tracking boulder problems at climbing gyms
 
 ## Tooling
 
-- Use `npm` (eg. `npm install`) to manage NPM dependencies.
+- Use `pnpm` (eg. `pnpm install`) to manage NPM dependencies.
 - Use `./node_modules/.bin/tsc` to run the type checker.
-- Use `npm run build` to verify the build.
+- Use `pnpm build` to verify the build.
 - Use `biome check` to lint the files.
 
 ## Coding Standards
@@ -61,9 +61,9 @@ This is a Next.js web application for tracking boulder problems at climbing gyms
 ## Development Commands
 
 ```bash
-npm install       # Install dependencies
-npm run dev       # Start development server
-npm run build     # Build for production
+pnpm install      # Install dependencies
+pnpm dev         # Start development server
+pnpm build       # Build for production
 ```
 
 ## Project-Specific Guidelines
@@ -119,7 +119,7 @@ const { content } = boulderE; // Access boulder data
 - Biome linter is configured but many rules are disabled (see biome.json)
 - Focus on maintaining existing code patterns and consistency
 - Ensure TypeScript compilation succeeds without errors
-- Test changes with `npm run build` before committing
+- Test changes with `pnpm build` before committing
 
 ## Important Notes
 

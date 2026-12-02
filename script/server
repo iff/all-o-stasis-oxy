@@ -4,4 +4,4 @@ cd "$(dirname "$0")/.."
 
 script/update
 
-npm run dev
+pnpm dev

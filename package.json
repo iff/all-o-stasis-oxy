@@ -3,6 +3,7 @@
   "description": "...",
   "version": "0.0.1",
   "license": "MIT",
+  "packageManager": "pnpm@10.15.1",
   "author": "Yves Ineichen <yves.ineichen@gmail.com>",
   "dependencies": {
     "@types/d3-scale": "^4.0.9",
