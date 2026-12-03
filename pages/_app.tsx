@@ -6,6 +6,8 @@ import Head from "next/head";
 import { getGymConfig } from "../static";
 import NextApp, { AppContext, AppInitialProps, AppProps } from "next/app";
 import { Analytics } from "@vercel/analytics/next";
+import * as Sentry from "@sentry/nextjs";
+import { tracedFetch } from "../src/sentry";
 
 /**
  * Set of props that our own 'getInitialProps' generates.
@@ -25,7 +27,7 @@ const MyApp = (props: AppProps & LocalAppProps) => {
   const app = React.useMemo(() => {
     const aversH = Avers.newHandle({
       apiHost: config.databaseUrl,
-      fetch: typeof window !== "undefined" ? window.fetch.bind(window) : () => new Promise(() => {}),
+      fetch: typeof window !== "undefined" ? tracedFetch(config.databaseUrl) : () => new Promise(() => {}),
       createWebSocket: (path) => {
         const url = new URL(`${config.databaseUrl}${path}`);
         url.protocol = url.protocol.replace("http", "ws");
@@ -38,6 +40,15 @@ const MyApp = (props: AppProps & LocalAppProps) => {
     const data = new Data(aversH);
     return new App(data);
   }, [config]);
+
+  React.useEffect(() => {
+    Sentry.setTag("gym", gymName);
+  }, [gymName]);
+
+  const accountId = app.data.session.objId;
+  React.useEffect(() => {
+    Sentry.setUser(accountId ? { id: accountId } : null);
+  }, [accountId]);
 
   const [_generationNumber, setGenerationNumber] = React.useState(0);
   React.useEffect(() => {
@@ -94,6 +105,8 @@ MyApp.getInitialProps = async (context: AppContext): Promise<LocalAppProps & App
 
   const hostname = host.split(":")[0];
   const gymName = hostname.split(".")[0] || "dev";
+  // On the server this lands on the per-request isolation scope, so SSR errors carry the gym too.
+  Sentry.setTag("gym", gymName);
 
   return { ...initialProps, gymName };
 };

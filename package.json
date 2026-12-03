@@ -6,6 +6,7 @@
   "packageManager": "pnpm@10.15.1",
   "author": "Yves Ineichen <yves.ineichen@gmail.com>",
   "dependencies": {
+    "@sentry/nextjs": "^11.23.0",
     "@types/d3-scale": "^4.0.9",
     "@types/react": "^19.2.17",
     "@types/react-csv": "^1.1.10",
