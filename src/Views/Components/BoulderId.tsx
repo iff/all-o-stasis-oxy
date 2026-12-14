@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { gradeBackgroundColor, gradeBorderColor, gradeColor } from "../../Materials/Colors";
+import { adventPro } from "../../Materials/Typefaces";
 
 export const BoulderId = styled.div<{ $grade: string }>`
   width: 32px;
@@ -12,7 +13,7 @@ export const BoulderId = styled.div<{ $grade: string }>`
   font-size: 22px;
   line-height: 1;
   box-shadow: 0 0 4px rgba(99, 85, 25, 0.5);
-  font-family: "Advent Pro";
+  font-family: ${adventPro.style.fontFamily};
   transition: box-shadow 0.2s;
   flex: 0 0 32px;
 
@@ -40,7 +41,7 @@ export const BoulderId24 = styled.div<{ $grade: string }>`
   font-size: 18px;
   line-height: 1;
   box-shadow: 0 0 4px rgba(99, 85, 25, 0.5);
-  font-family: "Advent Pro";
+  font-family: ${adventPro.style.fontFamily};
   transition: box-shadow 0.2s;
   flex: 0 0 24px;
 
