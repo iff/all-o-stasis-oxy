@@ -1,4 +1,5 @@
 import { Property } from "csstype";
+import { Advent_Pro } from "next/font/google";
 
 export interface Typeface {
   fontFamily: Property.FontFamily;
@@ -84,3 +85,6 @@ export const copy14Bold: Typeface = {
   fontWeight: "bold",
   lineHeight: "1.6",
 };
+
+// ----------------------------------------------------------------------------
+export const adventPro = Advent_Pro({ subsets: ["latin"], weight: "400" });
