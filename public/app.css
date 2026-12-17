@@ -316,11 +316,6 @@ body {
     text-align: center;
 }
 
-.boulder-tile-header-indicator .icon {
-    margin: 0;
-    width: auto;
-}
-
 .boulder-tile-header-meta {
     display: flex;
     flex-direction: column;

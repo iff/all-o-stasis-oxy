@@ -33,7 +33,6 @@ export default class extends Document {
         <Head>
           <link rel="stylesheet" href="/app.css" />
           <link rel="stylesheet" href="/rdp.css" />
-          <link rel="stylesheet" href="/UI-Icon-master/icon.css" />
         </Head>
         <body>
           <Main />
